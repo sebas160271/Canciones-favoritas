@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Player — Trap & Reggaetón</title>
+  <!-- Vincula el CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo animado y contenedor principal -->
+  <div class="bg-anim"></div>
+
+  <header class="topbar">
+    <!-- Logo SVG pequeño (nota musical neón) -->
+    <div class="logo" aria-hidden="true">
+      <!-- SVG simple: puedes modificar color desde CSS -->
+      <svg viewBox="0 0 24 24" width="36" height="36" class="logo-svg">
+        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+      </svg>
+    </div>
+
+    <div class="title">
+      <h1>Mi Player</h1>
+      <p class="subtitle">Trap (2016–2019) · Reggaetón moderno — Neon vibes</p>
+    </div>
+
+    <nav class="controls">
+      <label for="filter">Filtrar:</label>
+      <select id="filter" aria-label="Filtrar por género o artista">
+        <option value="all">Todos</option>
+        <option value="trap">Trap (2016-2019)</option>
+        <option value="reggaeton">Reggaetón moderno</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- Contenedor de la galería -->
+    <section class="gallery" id="gallery" aria-live="polite">
+      <!-- Cada tarjeta contiene título, artista, género y el iframe de YouTube (usar IDs reales) -->
+      <!-- Ejemplo de tarjeta: reemplaza YOUTUBE_ID_01 por el ID real -->
+      <article class="card" data-genre="trap" data-artist="Bad Bunny">
+        <div class="card-thumb">
+          <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_01" title="Video 1" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Nombre de la canción 1</h3>
+          <p class="meta">Bad Bunny · Trap (2017)</p>
+          <button class="play-btn">Reproducir en reproductor</button>
+        </div>
+      </article>
+
+      <article class="card" data-genre="trap" data-artist="Anuel AA">
+        <div class="card-thumb">
+          <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_02" title="Video 2" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Nombre de la canción 2</h3>
+          <p class="meta">Anuel AA · Trap (2018)</p>
+          <button class="play-btn">Reproducir en reproductor</button>
+        </div>
+      </article>
+
+      <article class="card" data-genre="trap" data-artist="Ozuna">
+        <div class="card-thumb">
+          <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_03" title="Video 3" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Nombre de la canción 3</h3>
+          <p class="meta">Ozuna · Trap (2016)</p>
+          <button class="play-btn">Reproducir en reproductor</button>
+        </div>
+      </article>
+
+      <article class="card" data-genre="reggaeton" data-artist="J Balvin">
+        <div class="card-thumb">
+          <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_04" title="Video 4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Nombre de la canción 4</h3>
+          <p class="meta">J Balvin · Reggaetón moderno (2021)</p>
+          <button class="play-btn">Reproducir en reproductor</button>
+        </div>
+      </article>
+
+      <article class="card" data-genre="reggaeton" data-artist="Karol G">
+        <div class="card-thumb">
+          <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_05" title="Video 5" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Nombre de la canción 5</h3>
+          <p class="meta">Karol G · Reggaetón moderno (2022)</p>
+          <button class="play-btn">Reproducir en reproductor</button>
+        </div>
+      </article>
+
+      <article class="card" data-genre="reggaeton" data-artist="Bad Bunny">
+        <div class="card-thumb">
+          <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_06" title="Video 6" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h3>Nombre de la canción 6</h3>
+          <p class="meta">Bad Bunny · Reggaetón moderno (2023)</p>
+          <button class="play-btn">Reproducir en reproductor</button>
+        </div>
+      </article>
+
+      <!-- Agrega más tarjetas según quieras -->
+    </section>
+
+    <!-- Reproductor fijo abajo (puede cargar cualquier video seleccionado) -->
+    <aside class="player" id="player">
+      <div class="player-header">
+        <div class="now-playing">
+          <strong id="now-title">Selecciona una canción</strong>
+          <span id="now-meta" class="meta">Artista · Género</span>
+        </div>
+      </div>
+
+      <div class="player-body">
+        <!-- iframe del reproductor principal (se actualiza con JS) -->
+        <div class="player-frame">
+          <iframe id="main-iframe" src="about:blank" title="Reproductor principal" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="player-controls">
+          <button id="prev" class="control">◀</button>
+          <button id="pause" class="control">⏸</button>
+          <button id="next" class="control">▶</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Pie -->
+  <footer class="footer">
+    <p>Diseñado con ❤️ — Neon vibes. Reemplaza los IDs de YouTube por tus canciones favoritas.</p>
+  </footer>
+
+  <!-- Vincula el JS -->
+  <script src="script.js"></script>
+</body>
+  </html>
